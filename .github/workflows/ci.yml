@@ -18,7 +18,7 @@ jobs:
           cache: maven
       - name: Backend tests (H2 profile, no Postgres/Redis needed)
         working-directory: backend
-        run: ./mvnw -B test
+        run: sh mvnw -B test
 
   app:
     runs-on: ubuntu-latest
