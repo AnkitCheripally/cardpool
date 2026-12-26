@@ -1,0 +1,5 @@
+package com.cardpool.domain;
+
+public enum EntryType {
+    HOLD, HOLD_CONVERT, RELEASE_HOLD, TOPUP, ADMIN_TOPUP, UPI_COLLECT, SEED_FUNDING, COMMISSION, MERCHANT_SETTLEMENT
+}

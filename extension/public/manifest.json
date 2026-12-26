@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "CardPool — Card Offers",
+  "version": "1.0.0",
+  "description": "Shows eligible CardPool card offers and savings on Amazon.in and Flipkart checkout pages.",
+  "action": { "default_popup": "popup.html", "default_title": "CardPool" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://*.amazon.in/*",
+    "https://*.flipkart.com/*",
+    "http://localhost:8080/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.amazon.in/*", "https://*.flipkart.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "128": "icon128.png" }
+}

@@ -1,0 +1,29 @@
+# Sandbox profile: H2 in-memory, seeded demo data, sandbox adapters.
+# NEVER use in production with real money.
+spring:
+  datasource:
+    url: jdbc:h2:mem:cardpool;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+cardpool:
+  sandbox:
+    enabled: true
+
+server:
+  port: 8080
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html

@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: CardPool API
+  version: 1.0.0
+  description: Tokenized card-offer checkout with double-entry ledger. Amounts in paise. No PAN/CVV/OTP plaintext ever.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/v1/auth/register: { post: { summary: Register, responses: { '201': { description: Created } } } }
+  /api/v1/auth/login: { post: { summary: Login, responses: { '200': { description: Tokens } } } }
+  /api/v1/auth/refresh: { post: { summary: Rotate refresh token, responses: { '200': { description: Tokens } } } }
+  /api/v1/auth/logout: { post: { summary: Logout, responses: { '204': { description: Revoked } } } }
+  /api/v1/wallet/balance: { get: { summary: Wallet balance, responses: { '200': { description: Balance } } } }
+  /api/v1/wallet/topup/initiate: { post: { summary: Initiate UPI top-up, responses: { '200': { description: Top-up } } } }
+  /api/v1/wallet/topup/webhook: { post: { summary: Signed gateway webhook (HMAC-SHA256), responses: { '200': { description: OK }, '401': { description: Bad signature } } } }
+  /api/v1/wallet/topup/{topupId}/sandbox-confirm: { post: { summary: Sandbox-only top-up confirm, parameters: [{ name: topupId, in: path, required: true, schema: { type: integer } }], responses: { '200': { description: Confirmed } } } }
+  /api/v1/wallet/ledger: { get: { summary: Own ledger, responses: { '200': { description: Entries } } } }
+  /api/v1/cards/offers: { get: { summary: Card offers with filters, parameters: [{ name: bank, in: query, schema: { type: string } }, { name: network, in: query, schema: { type: string } }, { name: merchant, in: query, schema: { type: string } }, { name: amountPaise, in: query, schema: { type: integer } }], responses: { '200': { description: Offers } } } }
+  /api/v1/transactions/precheck: { post: { summary: Mandatory pre-check, responses: { '200': { description: PreCheckResult } } } }
+  /api/v1/transactions/initiate: { post: { summary: Hold funds + start OTP (Idempotency-Key header), responses: { '201': { description: OTP_PENDING } } } }
+  /api/v1/transactions/otp/verify: { post: { summary: Verify OTP, responses: { '200': { description: Result } } } }
+  /api/v1/transactions/status/{id}: { get: { summary: Transaction status, parameters: [{ name: id, in: path, required: true, schema: { type: integer } }], responses: { '200': { description: Status } } } }
+  /api/v1/transactions/cancel: { post: { summary: Cancel + release hold, responses: { '200': { description: Cancelled } } } }
+  /api/v1/support/tickets: { get: { summary: Support tickets, responses: { '200': { description: Tickets } } } }
+  /api/v1/support/auto-resolve/{txId}: { post: { summary: 1-click retry/refund, parameters: [{ name: txId, in: path, required: true, schema: { type: integer } }], responses: { '200': { description: Resolution } } } }
+  /api/v1/admin/banks: { get: { summary: List banks (ADMIN) }, post: { summary: Create bank (ADMIN) } }
+  /api/v1/admin/banks/{id}: { put: { summary: Edit/toggle bank (ADMIN), parameters: [{ name: id, in: path, required: true, schema: { type: integer } }] } }
+  /api/v1/admin/cards: { get: { summary: List cards (ADMIN) }, post: { summary: Create card offer (ADMIN) } }
+  /api/v1/admin/cards/{id}: { put: { summary: Edit/toggle card (ADMIN), parameters: [{ name: id, in: path, required: true, schema: { type: integer } }] } }
+  /api/v1/admin/wallet/topup: { post: { summary: Admin wallet top-up (ADMIN) } }
+  /api/v1/admin/wallet/ledger: { get: { summary: Inspect wallet ledger (ADMIN) } }
+  /api/v1/admin/dashboard/metrics: { get: { summary: Dashboard metrics (ADMIN/SUPPORT_AGENT) } }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+security:
+  - bearerAuth: []

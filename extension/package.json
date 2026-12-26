@@ -1,0 +1,17 @@
+{
+  "name": "cardpool-extension",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "tsc --noEmit && vite build",
+    "prebuild": "node scripts/generate-icon.mjs",
+    "predev": "node scripts/generate-icon.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.326",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}

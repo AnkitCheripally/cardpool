@@ -1,0 +1,10 @@
+{
+  "name": "CardPool",
+  "short_name": "CardPool",
+  "description": "Discover bank card offers and check out with a flat ₹5 platform commission.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6d28d9",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
