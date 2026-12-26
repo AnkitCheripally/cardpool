@@ -9,8 +9,11 @@
     "preview": "vite preview --port 5173 --strictPort"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "framer-motion": "^15.0.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
