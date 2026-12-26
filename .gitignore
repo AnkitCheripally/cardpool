@@ -1,14 +1,22 @@
+# Dependencies & build output
 node_modules/
 dist/
 target/
+coverage/
+*.tsbuildinfo
+
+# Environment & logs (keep the examples!)
 .env
 .env.*
 !.env.example
+*.local
 *.log
+
+# IDE / OS
 .idea/
 *.iml
 .vscode/
 .DS_Store
-coverage/
+
 # Generated at extension build time (scripts/generate-icon.mjs)
 extension/public/icon128.png
